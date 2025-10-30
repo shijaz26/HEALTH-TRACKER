@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Health Summary</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="tracker-container">
+        <h1>Hi {{ name }}! 🩺</h1>
+        <p><b>BMI:</b> {{ bmi }} ({{ category }})</p>
+        <p><b>Recommended Sleep:</b> {{ sleep }} hours/day 😴</p>
+        <p><b>Daily Water Intake:</b> {{ water }} liters/day 💧</p>
+
+        <canvas id="waterChart" width="200" height="200"></canvas>
+
+        <a href="{{ url_for('index') }}" class="back-btn">← Go Back</a>
+    </div>
+
+    <script>
+        const ctx = document.getElementById('waterChart').getContext('2d');
+        const waterIntake = {{ water }};
+        const goal = 3; // daily water goal (3L)
+
+        new Chart(ctx, {
+            type: 'doughnut',
+            data: {
+                datasets: [{
+                    data: [waterIntake, goal - waterIntake],
+                    backgroundColor: ['#00bcd4', '#e0f7fa'],
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                cutout: '80%',
+                plugins: {
+                    legend: { display: false },
+                    tooltip: { enabled: false },
+                    title: {
+                        display: true,
+                        text: waterIntake + 'L / ' + goal + 'L',
+                        color: '#333',
+                        position: 'center'
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
+

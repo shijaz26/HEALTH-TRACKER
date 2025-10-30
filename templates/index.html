@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Health Tracker</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <h1>Welcome to <span>Health Tracker</span> 💪🫁👨‍⚕️</h1>
+    <p>Monitor your BMI, daily water intake, and sleep recommendations — all in one place.</p>
+
+    <form action="/tracker" method="post">
+      <input type="text" name="name" placeholder="Enter your name" required>
+      <input type="number" name="age" placeholder="Enter your age" required>
+      <input type="number" name="height" placeholder="Height (cm)" required>
+      <input type="number" name="weight" placeholder="Weight (kg)" required>
+      <button type="submit">Start Tracking</button>
+    </form>
+  </div>
+</body>
+</html>
+
+
+
